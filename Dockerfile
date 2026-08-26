@@ -1,0 +1,11 @@
+FROM	python:3
+
+RUN	pip install django==6.1
+
+COPY	.	.
+
+RUN	python3 manage.py migrate
+
+CMD	["python","manage.py","runserver","0.0.0.0:8001"]
+
+
