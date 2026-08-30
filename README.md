@@ -1,6 +1,6 @@
 # 📝 Todo App — End-to-End DevOps Deployment
 
-A Django-based Todo application deployed on **AWS EC2**, containerized with **Docker**, automated using **Jenkins CI/CD**, and made highly available with **Amazon S3** and an **AWS Load Balancer**.
+A Django-based Todo application deployed on AWS EC2, containerized with Docker, automated using Jenkins CI/CD and GitHub Webhooks, and made highly available with Amazon S3 and AWS Load Balancer.
 
 ---
 
@@ -166,6 +166,53 @@ Used to store static files, media uploads, or deployment artifacts.
 - Point your domain (or use the ALB DNS name) to access the app through the load balancer for high availability and traffic distribution
 
 ---
+## 🔄 CI/CD Pipeline Workflow
+
+This project uses Jenkins and GitHub Webhooks to automate the build and deployment process.
+
+### Pipeline Flow
+
+Developer → GitHub → Jenkins → Docker Build → Docker Deploy → EC2
+
+### Workflow Steps
+
+1. Developer pushes code to the `develop` branch.
+2. GitHub webhook automatically triggers Jenkins.
+3. Jenkins pulls the latest source code from GitHub.
+4. Jenkins builds a new Docker image.
+5. Jenkins stops and removes the old container.
+6. Jenkins deploys a new container with the latest code.
+7. Application becomes available on the EC2 public IP.
+
+### Jenkins Build Script
+
+```bash
+docker build -t todo-dev .
+
+docker stop todo-app || true
+docker rm todo-app || true
+
+docker run -d \
+  --name todo-app \
+  -p 8001:8001 \
+  todo-dev
+```
+
+### Benefits
+
+- Automated deployment
+- Faster release cycle
+- Reduced manual effort
+- Consistent build process
+- Easy rollback and maintenance
+
+### GitHub Webhook
+
+Configured GitHub webhook endpoint:
+
+http://<EC2-PUBLIC-IP>:8080/github-webhook/
+
+Every push to the repository automatically triggers a Jenkins build and deployment.
 
 ## 🚀 Running the Project
 
@@ -210,4 +257,3 @@ lsof -i :<port>                   # Check what's using a port
 ## 📄 License
 
 This project is open-source and available under the [MIT License](LICENSE).
-Webhook Test
