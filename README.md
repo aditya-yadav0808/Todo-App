@@ -46,7 +46,7 @@ This project demonstrates a complete DevOps workflow — from writing applicatio
 ssh -i "your-key.pem" ec2-user@<EC2-Public-IP>
 
 # Clone the repository
-git clone https://github.com/<your-username>/todo-app.git
+git clone https://github.com/aditya-yadav0808/todo-app.git
 
 # Install required packages
 sudo yum install python3 -y
