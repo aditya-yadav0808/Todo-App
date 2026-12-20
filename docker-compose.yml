@@ -1,0 +1,8 @@
+
+services: 
+  web:
+    build: .
+    container_name: todo-app
+    ports: 
+        - "8001:8001"
+    restart: unless-stopped    
